@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --bg: #ffffff;
+      --bg-section: #f8fafc;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(37, 99, 235, 0.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 100px 24px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: var(--primary);
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ========== HERO ========== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 60%);
+      padding-top: 64px;
+    }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    .hero-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 24px;
+    }
+
+    .hero-name {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-name span {
+      color: var(--primary);
+    }
+
+    .hero-tagline {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-weight: 300;
+    }
+
+    .hero-desc {
+      max-width: 560px;
+      margin: 0 auto 40px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 32px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ========== SKILLS ========== */
+    #skills {
+      background: var(--bg-section);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .skill-name {
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .skill-level {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ========== WORKS ========== */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .work-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .work-thumb {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .work-body {
+      padding: 20px;
+    }
+
+    .work-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .work-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* ========== CONTACT ========== */
+    #contact {
+      background: var(--bg-section);
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border: 2px solid var(--primary);
+      border-radius: 32px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .contact-link:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .contact-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--text);
+      color: #94a3b8;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.85rem;
+    }
+
+    /* ========== ANIMATION ========== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 640px) {
+      .hero-name { font-size: 2rem; }
+      nav { gap: 16px; }
+      nav a { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="#hero" class="logo">Portfolio</a>
+      <nav>
+        <a href="#skills">スキル</a>
+        <a href="#works">作品</a>
+        <a href="#contact">連絡先</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-content fade-in">
+        <div class="hero-avatar">👤</div>
+        <h1 class="hero-name">お名前 <span>太郎</span></h1>
+        <p class="hero-tagline">Web Developer / Designer</p>
+        <p class="hero-desc">
+          シンプルで使いやすいウェブサービスを作ることが好きです。<br>
+          HTML・CSS・JavaScript を中心に制作しています。
+        </p>
+        <a href="#works" class="btn">作品を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title fade-in">スキル</h2>
+      <div class="skills-grid">
+        <div class="skill-card fade-in">
+          <span class="skill-icon">🌐</span>
+          <div class="skill-name">HTML / CSS</div>
+          <div class="skill-level">★★★★☆</div>
+        </div>
+        <div class="skill-card fade-in">
+          <span class="skill-icon">⚡</span>
+          <div class="skill-name">JavaScript</div>
+          <div class="skill-level">★★★☆☆</div>
+        </div>
+        <div class="skill-card fade-in">
+          <span class="skill-icon">📊</span>
+          <div class="skill-name">データ分析</div>
+          <div class="skill-level">★★★☆☆</div>
+        </div>
+        <div class="skill-card fade-in">
+          <span class="skill-icon">🎨</span>
+          <div class="skill-name">UI デザイン</div>
+          <div class="skill-level">★★★☆☆</div>
+        </div>
+        <div class="skill-card fade-in">
+          <span class="skill-icon">📱</span>
+          <div class="skill-name">レスポンシブ</div>
+          <div class="skill-level">★★★★☆</div>
+        </div>
+        <div class="skill-card fade-in">
+          <span class="skill-icon">🤝</span>
+          <div class="skill-name">チームワーク</div>
+          <div class="skill-level">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="container">
+      <h2 class="section-title fade-in">作品</h2>
+      <div class="works-grid">
+        <div class="work-card fade-in">
+          <div class="work-thumb" style="background:#dbeafe;">📋</div>
+          <div class="work-body">
+            <div class="work-title">セミナー WBS ダッシュボード</div>
+            <div class="work-desc">プロジェクト管理用のタスク追跡ダッシュボード。5フェーズ・40タスクをガントチャートで可視化。</div>
+            <div class="work-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">Chart.js</span>
+              <span class="tag">localStorage</span>
+            </div>
+          </div>
+        </div>
+        <div class="work-card fade-in">
+          <div class="work-thumb" style="background:#dcfce7;">🛡️</div>
+          <div class="work-body">
+            <div class="work-title">安全衛生委員会サイト</div>
+            <div class="work-desc">委員会の情報共有サイト。スケジュール表・メンバー一覧・連絡先をまとめたプロフェッショナルなデザイン。</div>
+            <div class="work-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+        <div class="work-card fade-in">
+          <div class="work-thumb" style="background:#fef9c3;">🍽️</div>
+          <div class="work-body">
+            <div class="work-title">献立工房 v4</div>
+            <div class="work-desc">介護施設向け献立管理システム。食材・予算・日付管理を一元化したフォームアプリ。</div>
+            <div class="work-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title fade-in">連絡先</h2>
+      <p class="fade-in" style="color: var(--text-muted); font-size: 0.95rem;">
+        お仕事のご依頼・ご質問はこちらからお気軽にどうぞ。
+      </p>
+      <div class="contact-links fade-in">
+        <a href="mailto:your@email.com" class="contact-link">
+          <span class="contact-icon">✉️</span> メールを送る
+        </a>
+        <a href="https://github.com/" class="contact-link" target="_blank">
+          <span class="contact-icon">🐙</span> GitHub
+        </a>
+        <a href="#" class="contact-link">
+          <span class="contact-icon">💼</span> LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 お名前 太郎. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // スクロールアニメーション
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ナビ スムーズスクロール（ヘッダー分オフセット）
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+          const offset = 64;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
